@@ -1,0 +1,243 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "v1",
+            "kind": "Node",
+            "metadata": {
+                "annotations": {
+                    "node.alpha.kubernetes.io/ttl": "0",
+                    "volumes.kubernetes.io/controller-managed-attach-detach": "true"
+                },
+                "creationTimestamp": "2026-12-20T17:41:04Z",
+                "labels": {
+                    "beta.kubernetes.io/arch": "arm64",
+                    "beta.kubernetes.io/os": "linux",
+                    "kubernetes.io/arch": "arm64",
+                    "kubernetes.io/hostname": "decoded-138",
+                    "kubernetes.io/os": "linux",
+                    "minikube.k8s.io/commit": "c93a4cb9311efc66b90d33ea03f75f2c4120e9b0",
+                    "minikube.k8s.io/name": "decoded-138",
+                    "minikube.k8s.io/primary": "true",
+                    "minikube.k8s.io/updated_at": "2026_12_20T23_11_07_0700",
+                    "minikube.k8s.io/version": "v1.38.1",
+                    "node-role.kubernetes.io/control-plane": "",
+                    "node.kubernetes.io/exclude-from-external-load-balancers": ""
+                },
+                "name": "decoded-138",
+                "resourceVersion": "781",
+                "uid": "453d0a01-c4f9-4359-9997-1cb7b0a46efe"
+            },
+            "spec": {
+                "podCIDR": "10.244.0.0/24",
+                "podCIDRs": [
+                    "10.244.0.0/24"
+                ]
+            },
+            "status": {
+                "addresses": [
+                    {
+                        "address": "192.168.67.2",
+                        "type": "InternalIP"
+                    },
+                    {
+                        "address": "decoded-138",
+                        "type": "Hostname"
+                    }
+                ],
+                "allocatable": {
+                    "cpu": "8",
+                    "ephemeral-storage": "240120725504",
+                    "hugepages-1Gi": "0",
+                    "hugepages-2Mi": "0",
+                    "hugepages-32Mi": "0",
+                    "hugepages-64Ki": "0",
+                    "memory": "16356724Ki",
+                    "pods": "110"
+                },
+                "capacity": {
+                    "cpu": "8",
+                    "ephemeral-storage": "240120725504",
+                    "hugepages-1Gi": "0",
+                    "hugepages-2Mi": "0",
+                    "hugepages-32Mi": "0",
+                    "hugepages-64Ki": "0",
+                    "memory": "16356724Ki",
+                    "pods": "110"
+                },
+                "conditions": [
+                    {
+                        "lastHeartbeatTime": "2026-12-20T17:47:03Z",
+                        "lastTransitionTime": "2026-12-20T17:41:03Z",
+                        "message": "kubelet has sufficient memory available",
+                        "reason": "KubeletHasSufficientMemory",
+                        "status": "False",
+                        "type": "MemoryPressure"
+                    },
+                    {
+                        "lastHeartbeatTime": "2026-12-20T17:47:03Z",
+                        "lastTransitionTime": "2026-12-20T17:41:03Z",
+                        "message": "kubelet has no disk pressure",
+                        "reason": "KubeletHasNoDiskPressure",
+                        "status": "False",
+                        "type": "DiskPressure"
+                    },
+                    {
+                        "lastHeartbeatTime": "2026-12-20T17:47:03Z",
+                        "lastTransitionTime": "2026-12-20T17:41:03Z",
+                        "message": "kubelet has sufficient PID available",
+                        "reason": "KubeletHasSufficientPID",
+                        "status": "False",
+                        "type": "PIDPressure"
+                    },
+                    {
+                        "lastHeartbeatTime": "2026-12-20T17:47:03Z",
+                        "lastTransitionTime": "2026-12-20T17:41:32Z",
+                        "message": "kubelet is posting ready status",
+                        "reason": "KubeletReady",
+                        "status": "True",
+                        "type": "Ready"
+                    }
+                ],
+                "daemonEndpoints": {
+                    "kubeletEndpoint": {
+                        "Port": 10250
+                    }
+                },
+                "declaredFeatures": [
+                    "DRAOptionalNodeOperations",
+                    "ExtendWebSocketsToKubelet",
+                    "InPlacePodLevelResourcesVerticalScaling",
+                    "InPlacePodVerticalScalingInitContainers",
+                    "InPlacePodVerticalScalingMemoryBackedVolumes",
+                    "RestartAllContainersOnContainerExits"
+                ],
+                "features": {
+                    "supplementalGroupsPolicy": true
+                },
+                "images": [
+                    {
+                        "names": [
+                            "docker.io/library/python@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14",
+                            "docker.io/library/python:3.12-slim"
+                        ],
+                        "sizeBytes": 43595222
+                    },
+                    {
+                        "names": [
+                            "docker.io/kindest/kindnetd@sha256:07a4b3fe0077a0ae606cc0a200fc25a28fa64dcc30b8d311b461089969449f9a",
+                            "docker.io/kindest/kindnetd:v20250512-df8de77b"
+                        ],
+                        "sizeBytes": 40636774
+                    },
+                    {
+                        "names": [
+                            "docker.io/kindest/kindnetd@sha256:9e62385c4a0ddca46689d6dfdffcf8ea15d827fa941aab94cb6629820d740eb1",
+                            "docker.io/kindest/kindnetd:v20260213-ea8e5717"
+                        ],
+                        "sizeBytes": 38478803
+                    },
+                    {
+                        "names": [
+                            "registry.k8s.io/kube-apiserver@sha256:4939fc987833b4e0d2fd6b77252045271a5f119a47bd29d5d0021d6073e4fb6e",
+                            "registry.k8s.io/kube-apiserver:v1.38.0"
+                        ],
+                        "sizeBytes": 28809433
+                    },
+                    {
+                        "names": [
+                            "registry.k8s.io/kube-controller-manager@sha256:629cc70de3627e001248ac0d6743381d34ac301877d910e1cd2a80b518bd1847",
+                            "registry.k8s.io/kube-controller-manager:v1.38.0"
+                        ],
+                        "sizeBytes": 25495982
+                    },
+                    {
+                        "names": [
+                            "registry.k8s.io/kube-proxy@sha256:7698f808fec0d57c4de4ae98ba971f2601d440a9085345bea0f65cde585591ac",
+                            "registry.k8s.io/kube-proxy:v1.38.0"
+                        ],
+                        "sizeBytes": 25025739
+                    },
+                    {
+                        "names": [
+                            "registry.k8s.io/coredns/coredns@sha256:0a9d8c8ddf34347eb59aad9a8784f0710de88d6d112726d11d271f9bc6daca26",
+                            "registry.k8s.io/coredns/coredns:v1.15.0"
+                        ],
+                        "sizeBytes": 22208239
+                    },
+                    {
+                        "names": [
+                            "registry.k8s.io/etcd@sha256:0d27b9478551f431f82d1e0ddb6c87ad07ebae8b904c637f3a99213349523910",
+                            "registry.k8s.io/etcd:3.7.3-0"
+                        ],
+                        "sizeBytes": 20893251
+                    },
+                    {
+                        "names": [
+                            "registry.k8s.io/kube-scheduler@sha256:67955215c91b7dd24263ad16bdf42c49df3920fd6985a0b7547ce125cc2e98d3",
+                            "registry.k8s.io/kube-scheduler:v1.38.0"
+                        ],
+                        "sizeBytes": 19532313
+                    },
+                    {
+                        "names": [
+                            "gcr.io/k8s-minikube/storage-provisioner@sha256:18eb69d1418e854ad5a19e399310e52808a8321e4c441c1dddad8977a0d7a944",
+                            "gcr.io/k8s-minikube/storage-provisioner:v5"
+                        ],
+                        "sizeBytes": 8034419
+                    },
+                    {
+                        "names": [
+                            "registry.k8s.io/pause@sha256:f548e0e8e3dc1896ca956272154dde3314e8cc4fde0a57577ee9fa1c63f5baf4",
+                            "registry.k8s.io/pause:3.10.2"
+                        ],
+                        "sizeBytes": 268296
+                    },
+                    {
+                        "names": [
+                            "registry.k8s.io/pause@sha256:7031c1b283388d2c2e09b57badb803c05ebed362dc88d84b480cc47f72a21097",
+                            "registry.k8s.io/pause:3.9"
+                        ],
+                        "sizeBytes": 268051
+                    }
+                ],
+                "nodeInfo": {
+                    "architecture": "arm64",
+                    "bootID": "3b422166-634a-42e9-8141-3e0caf4e70d4",
+                    "containerRuntimeVersion": "containerd://2.2.1",
+                    "kernelVersion": "6.10.14-linuxkit",
+                    "kubeProxyVersion": "",
+                    "kubeletVersion": "v1.38.0",
+                    "machineID": "e366bd4b77b9d6be2d67552f69964f40",
+                    "operatingSystem": "linux",
+                    "osImage": "Debian GNU/Linux 12 (bookworm)",
+                    "runningInUserNamespace": false,
+                    "swap": {
+                        "capacity": 1073737728
+                    },
+                    "systemUUID": "e366bd4b77b9d6be2d67552f69964f40"
+                },
+                "runtimeHandlers": [
+                    {
+                        "features": {
+                            "recursiveReadOnlyMounts": true,
+                            "userNamespaces": true
+                        },
+                        "name": ""
+                    },
+                    {
+                        "features": {
+                            "recursiveReadOnlyMounts": true,
+                            "userNamespaces": true
+                        },
+                        "name": "runc"
+                    }
+                ]
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}

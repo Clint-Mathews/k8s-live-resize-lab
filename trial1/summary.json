@@ -1,0 +1,65 @@
+{
+  "baseline": {
+    "worker-a": {
+      "rate": 72.73035688221907,
+      "boot": "8516a7d42576",
+      "first_seq": 552,
+      "last_seq": 569,
+      "samples": 18
+    },
+    "worker-b": {
+      "rate": 77.45987142584228,
+      "boot": "ada6c589af82",
+      "first_seq": 552,
+      "last_seq": 569,
+      "samples": 18
+    },
+    "aggregate_rate": 150.19022830806136
+  },
+  "resized": {
+    "worker-a": {
+      "rate": 309.14282192509023,
+      "boot": "8516a7d42576",
+      "first_seq": 577,
+      "last_seq": 595,
+      "samples": 19
+    },
+    "worker-b": {
+      "rate": 331.16953424835947,
+      "boot": "ada6c589af82",
+      "first_seq": 577,
+      "last_seq": 595,
+      "samples": 19
+    },
+    "aggregate_rate": 640.3123561734496
+  },
+  "ratio": 4.263342318516745,
+  "api_confirmation_seconds": 0.6816959579999775,
+  "same_pod_and_processes": true,
+  "identity_before": {
+    "uid": "982587bc-2490-44e5-97b8-97e5b852e460",
+    "containers": {
+      "worker-a": [
+        "containerd://88b75dcfab5c470a5404baa6164e8c86733ffebb0a99886ca9113ac111c997c0",
+        0
+      ],
+      "worker-b": [
+        "containerd://69006b4c00b0903a4f2e345edb335934c7998e473cc5f117aae8d249801af326",
+        0
+      ]
+    }
+  },
+  "identity_after": {
+    "uid": "982587bc-2490-44e5-97b8-97e5b852e460",
+    "containers": {
+      "worker-a": [
+        "containerd://88b75dcfab5c470a5404baa6164e8c86733ffebb0a99886ca9113ac111c997c0",
+        0
+      ],
+      "worker-b": [
+        "containerd://69006b4c00b0903a4f2e345edb335934c7998e473cc5f117aae8d249801af326",
+        0
+      ]
+    }
+  }
+}

@@ -1,0 +1,324 @@
+{
+  "apiVersion": "v1",
+  "kind": "Pod",
+  "metadata": {
+    "annotations": {
+      "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"v1\",\"kind\":\"Pod\",\"metadata\":{\"annotations\":{},\"name\":\"resize-lab\",\"namespace\":\"decoded-lab\"},\"spec\":{\"containers\":[{\"command\":[\"python\",\"-u\",\"/lab/worker.py\"],\"env\":[{\"name\":\"WORKER\",\"value\":\"worker-a\"}],\"image\":\"python:3.12-slim\",\"name\":\"worker-a\",\"resizePolicy\":[{\"resourceName\":\"cpu\",\"restartPolicy\":\"NotRequired\"}],\"volumeMounts\":[{\"mountPath\":\"/lab\",\"name\":\"code\",\"readOnly\":true}]},{\"command\":[\"python\",\"-u\",\"/lab/worker.py\"],\"env\":[{\"name\":\"WORKER\",\"value\":\"worker-b\"}],\"image\":\"python:3.12-slim\",\"name\":\"worker-b\",\"resizePolicy\":[{\"resourceName\":\"cpu\",\"restartPolicy\":\"NotRequired\"}],\"volumeMounts\":[{\"mountPath\":\"/lab\",\"name\":\"code\",\"readOnly\":true}]}],\"resources\":{\"limits\":{\"cpu\":\"500m\",\"memory\":\"256Mi\"},\"requests\":{\"cpu\":\"250m\",\"memory\":\"64Mi\"}},\"restartPolicy\":\"Always\",\"volumes\":[{\"configMap\":{\"name\":\"worker-code\"},\"name\":\"code\"}]}}\n"
+    },
+    "creationTimestamp": "2026-12-20T17:42:24Z",
+    "generation": 10,
+    "name": "resize-lab",
+    "namespace": "decoded-lab",
+    "resourceVersion": "1124",
+    "uid": "982587bc-2490-44e5-97b8-97e5b852e460"
+  },
+  "spec": {
+    "containers": [
+      {
+        "command": [
+          "python",
+          "-u",
+          "/lab/worker.py"
+        ],
+        "env": [
+          {
+            "name": "WORKER",
+            "value": "worker-a"
+          }
+        ],
+        "image": "python:3.12-slim",
+        "imagePullPolicy": "IfNotPresent",
+        "name": "worker-a",
+        "resizePolicy": [
+          {
+            "resourceName": "cpu",
+            "restartPolicy": "NotRequired"
+          }
+        ],
+        "resources": {},
+        "terminationMessagePath": "/dev/termination-log",
+        "terminationMessagePolicy": "File",
+        "volumeMounts": [
+          {
+            "mountPath": "/lab",
+            "name": "code",
+            "readOnly": true
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-rxp4m",
+            "readOnly": true
+          }
+        ]
+      },
+      {
+        "command": [
+          "python",
+          "-u",
+          "/lab/worker.py"
+        ],
+        "env": [
+          {
+            "name": "WORKER",
+            "value": "worker-b"
+          }
+        ],
+        "image": "python:3.12-slim",
+        "imagePullPolicy": "IfNotPresent",
+        "name": "worker-b",
+        "resizePolicy": [
+          {
+            "resourceName": "cpu",
+            "restartPolicy": "NotRequired"
+          }
+        ],
+        "resources": {},
+        "terminationMessagePath": "/dev/termination-log",
+        "terminationMessagePolicy": "File",
+        "volumeMounts": [
+          {
+            "mountPath": "/lab",
+            "name": "code",
+            "readOnly": true
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-rxp4m",
+            "readOnly": true
+          }
+        ]
+      }
+    ],
+    "dnsPolicy": "ClusterFirst",
+    "enableServiceLinks": true,
+    "nodeName": "decoded-138",
+    "preemptionPolicy": "PreemptLowerPriority",
+    "priority": 0,
+    "resources": {
+      "limits": {
+        "cpu": "1500m",
+        "memory": "256Mi"
+      },
+      "requests": {
+        "cpu": "250m",
+        "memory": "64Mi"
+      }
+    },
+    "restartPolicy": "Always",
+    "schedulerName": "default-scheduler",
+    "securityContext": {},
+    "serviceAccount": "default",
+    "serviceAccountName": "default",
+    "terminationGracePeriodSeconds": 30,
+    "tolerations": [
+      {
+        "effect": "NoExecute",
+        "key": "node.kubernetes.io/not-ready",
+        "operator": "Exists",
+        "tolerationSeconds": 300
+      },
+      {
+        "effect": "NoExecute",
+        "key": "node.kubernetes.io/unreachable",
+        "operator": "Exists",
+        "tolerationSeconds": 300
+      }
+    ],
+    "volumes": [
+      {
+        "configMap": {
+          "defaultMode": 420,
+          "name": "worker-code"
+        },
+        "name": "code"
+      },
+      {
+        "name": "kube-api-access-rxp4m",
+        "projected": {
+          "defaultMode": 420,
+          "sources": [
+            {
+              "serviceAccountToken": {
+                "expirationSeconds": 3607,
+                "path": "token"
+              }
+            },
+            {
+              "configMap": {
+                "items": [
+                  {
+                    "key": "ca.crt",
+                    "path": "ca.crt"
+                  }
+                ],
+                "name": "kube-root-ca.crt"
+              }
+            },
+            {
+              "downwardAPI": {
+                "items": [
+                  {
+                    "fieldRef": {
+                      "apiVersion": "v1",
+                      "fieldPath": "metadata.namespace"
+                    },
+                    "path": "namespace"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "status": {
+    "allocatedResources": {
+      "cpu": "250m",
+      "memory": "64Mi"
+    },
+    "conditions": [
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-20T17:42:24Z",
+        "observedGeneration": 10,
+        "status": "True",
+        "type": "PodReadyToStartContainers"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-20T17:42:24Z",
+        "observedGeneration": 10,
+        "status": "True",
+        "type": "Initialized"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-20T17:42:32Z",
+        "observedGeneration": 10,
+        "status": "True",
+        "type": "Ready"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-20T17:42:32Z",
+        "observedGeneration": 10,
+        "status": "True",
+        "type": "ContainersReady"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-20T17:42:24Z",
+        "observedGeneration": 10,
+        "status": "True",
+        "type": "PodScheduled"
+      }
+    ],
+    "containerStatuses": [
+      {
+        "containerID": "containerd://88b75dcfab5c470a5404baa6164e8c86733ffebb0a99886ca9113ac111c997c0",
+        "image": "docker.io/library/python:3.12-slim",
+        "imageID": "docker.io/library/python@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14",
+        "lastState": {},
+        "name": "worker-a",
+        "ready": true,
+        "resources": {},
+        "restartCount": 0,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-20T17:42:32Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 0,
+            "supplementalGroups": [
+              0
+            ],
+            "uid": 0
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/lab",
+            "name": "code",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-rxp4m",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      },
+      {
+        "containerID": "containerd://69006b4c00b0903a4f2e345edb335934c7998e473cc5f117aae8d249801af326",
+        "image": "docker.io/library/python:3.12-slim",
+        "imageID": "docker.io/library/python@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14",
+        "lastState": {},
+        "name": "worker-b",
+        "ready": true,
+        "resources": {},
+        "restartCount": 0,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-20T17:42:32Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 0,
+            "supplementalGroups": [
+              0
+            ],
+            "uid": 0
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/lab",
+            "name": "code",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          },
+          {
+            "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+            "name": "kube-api-access-rxp4m",
+            "readOnly": true,
+            "recursiveReadOnly": "Disabled"
+          }
+        ]
+      }
+    ],
+    "hostIP": "192.168.67.2",
+    "hostIPs": [
+      {
+        "ip": "192.168.67.2"
+      }
+    ],
+    "observedGeneration": 10,
+    "phase": "Running",
+    "podIP": "10.244.0.3",
+    "podIPs": [
+      {
+        "ip": "10.244.0.3"
+      }
+    ],
+    "qosClass": "Burstable",
+    "resources": {
+      "limits": {
+        "cpu": "1500m",
+        "memory": "256Mi"
+      },
+      "requests": {
+        "cpu": "250m",
+        "memory": "64Mi"
+      }
+    },
+    "startTime": "2026-12-20T17:42:24Z"
+  }
+}
