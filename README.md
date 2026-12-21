@@ -1,4 +1,4 @@
-# Decoded by Clint: live Pod CPU resize lab
+# live Pod CPU resize lab
 
 Kubernetes 1.38 graduated pod-level resources and in-place pod-level resize to
 stable. Run on a disposable Linux Kubernetes 1.38 cluster. Runtime support
